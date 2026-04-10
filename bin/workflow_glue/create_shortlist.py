@@ -157,7 +157,7 @@ def _filter_barcodes(fnames, whitelist, min_qv=15):
     """Worker function for `filter_barcodes`."""
     counts = Counter()
     for fname in fnames:
-        df = pd.read_csv(fname, sep='\t', usecols=['CR', 'CY'], dtype=str)
+        df = pd.read_csv(fname, sep='\t', usecols=['CR', 'CY'], dtype=str, quoting=3)
         # Keep only barcodes with 100% match in whitelist and all high quality bases
         df = df[df.CR.isin(whitelist)]
         df['min_q'] = df.CY.apply(lambda x: min(ord(y) - 33 for y in x))

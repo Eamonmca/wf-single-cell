@@ -228,7 +228,7 @@ def chunk_reader(file_path, chunk_size, ub_col=False):
         usecols.append('UB')
     reader = pd.read_csv(
         file_path, index_col='read_id', sep="\t", iterator=True,
-        usecols=usecols)
+        usecols=usecols, quoting=3)
     buffer = []
     last_cb = None
     current_cb = None

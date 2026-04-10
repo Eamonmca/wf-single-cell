@@ -88,7 +88,8 @@ class ExpressionMatrix:
                 index_col=None,
                 usecols=['corrected_barcode', 'corrected_umi', feature],
                 sep='\t',
-                dtype='category')
+                dtype='category',
+                quoting=3)
 
         # calculation saturation before dropping unassigned
         saturation = Saturation.from_tags(df)

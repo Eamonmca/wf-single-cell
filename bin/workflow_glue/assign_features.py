@@ -138,7 +138,8 @@ def main(args):
 
     logger.info("Loading mapping quality from genomic alignment.")
     df_genomic_mapq = pd.read_csv(
-        args.tags, sep='\t', index_col='read_id', usecols=['read_id', 'mapq'])
+        args.tags, sep='\t', index_col='read_id', usecols=['read_id', 'mapq'],
+        quoting=3)
     df_genomic_mapq.rename(columns={'mapq': 'genome_mapq'}, inplace=True)
 
     # Load gffcompare output that maps query transcript to reference transcript

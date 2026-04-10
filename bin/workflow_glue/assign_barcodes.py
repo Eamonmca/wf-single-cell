@@ -178,7 +178,7 @@ def process_records(
 
     total_reads = 0
     assignment_log = collections.Counter()
-    for df_tags in pd.read_csv(barcode_tags, sep='\t', chunksize=chunksize):
+    for df_tags in pd.read_csv(barcode_tags, sep='\t', chunksize=chunksize, quoting=3):
         df_tags["CB"] = "-"
         selected = df_tags["CR"].str.len() >= barcode_length - max_ed
         df_tags.loc[selected, "CB"] = df_tags.loc[selected].apply(
